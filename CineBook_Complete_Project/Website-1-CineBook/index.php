@@ -1,0 +1,7 @@
+<?php require_once 'config.php'; $movies = db()->query("SELECT * FROM movies ORDER BY id DESC")->fetchAll(); ?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CineBook | Movie Tickets</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<?php include 'header.php'; ?>
+<section class="hero"><div class="container"><span class="pill">THE BIG SCREEN EXPERIENCE</span><h1>Movies are better<br>when shared.</h1><p>Discover the latest movies, choose your favourite seats and book your next cinema experience with CineBook.</p><div class="hero-actions"><a class="btn" href="#movies">Explore Movies</a><a class="btn dark" href="register.php">Create Account</a></div></div></section>
+<main class="container section" id="movies"><div class="section-head"><div><h2>Now Showing</h2><p class="muted">Pick a movie. We’ll take care of the rest.</p></div></div>
+<div class="movie-grid"><?php foreach($movies as $m): ?><article class="movie-card"><img class="poster" src="<?= e($m['poster_url']) ?>" alt="<?= e($m['title']) ?>" onerror="this.src='https://placehold.co/400x600/222/fff?text=CineBook'"><div class="movie-info"><span class="pill"><?= e($m['release_label']) ?></span><h3><?= e($m['title']) ?></h3><p><?= e($m['genre']) ?> · <?= e($m['duration']) ?></p><p><?= e($m['language']) ?> · <?= e($m['certificate']) ?></p><a class="btn" href="movie.php?id=<?= (int)$m['id'] ?>">Book Tickets</a></div></article><?php endforeach; ?></div>
+</main><?php include 'footer.php'; ?></body></html>

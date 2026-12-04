@@ -1,0 +1,4 @@
+<?php require_once 'config.php';verify_csrf();
+$name=trim($_POST['name']??'');$usn=strtoupper(trim($_POST['usn']??''));$email=strtolower(trim($_POST['email']??''));$phone=trim($_POST['phone']??'');$dept=trim($_POST['department']??'');$sem=trim($_POST['semester']??'');$address=trim($_POST['address']??'');
+if(mb_strlen($name)<3||!preg_match('/^[A-Za-z0-9-]{5,30}$/',$usn)||!filter_var($email,FILTER_VALIDATE_EMAIL)||!preg_match('/^[0-9+\-\s]{10,15}$/',$phone)||!$dept||!$sem||mb_strlen($address)<8)redirect('register.php?error='.urlencode('Please enter valid information in every field.'));
+try{$s=db()->prepare("INSERT INTO registrations(name,usn,email,phone,department,semester,address) VALUES(?,?,?,?,?,?,?)");$s->execute([$name,$usn,$email,$phone,$dept,$sem,$address]);$_SESSION['registered_id']=(int)db()->lastInsertId();redirect('register_success.php');}catch(PDOException $ex){redirect('register.php?error='.urlencode('This email or USN may already be registered.'));}
